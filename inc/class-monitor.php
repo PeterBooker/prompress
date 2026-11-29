@@ -129,37 +129,18 @@ class Monitor {
 	 * Setup Redis connection.
 	 */
 	private function setup_redis(): void {
-		if ( ! \defined( 'WP_REDIS_HOST' ) ) {
-			\define( 'WP_REDIS_HOST', '127.0.0.1' );
-		}
-		if ( ! \defined( 'WP_REDIS_PORT' ) ) {
-			\define( 'WP_REDIS_PORT', 6379 );
-		}
-		if ( ! \defined( 'WP_REDIS_PASSWORD' ) ) {
-			\define( 'WP_REDIS_PASSWORD', null );
-		}
-		if ( ! \defined( 'WP_REDIS_TIMEOUT' ) ) {
-			\define( 'WP_REDIS_TIMEOUT', 0.1 );
-		}
-		if ( ! \defined( 'WP_REDIS_READ_TIMEOUT' ) ) {
-			\define( 'WP_REDIS_READ_TIMEOUT', 5 );
-		}
-		if ( ! \defined( 'WP_REDIS_PERSISTENT' ) ) {
-			\define( 'WP_REDIS_PERSISTENT', false );
-		}
-
 		$this->redis_prefix = \apply_filters( 'prompress_redis_prefix', self::redis_prefix() );
 		$database           = \defined( 'WP_REDIS_DATABASE' ) ? (int) \WP_REDIS_DATABASE : null;
 
 		$options = \apply_filters(
 			'prompress_redis_options',
 			[
-				'host'                   => \WP_REDIS_HOST,
-				'port'                   => \WP_REDIS_PORT,
-				'password'               => \WP_REDIS_PASSWORD,
-				'timeout'                => \WP_REDIS_TIMEOUT,
-				'read_timeout'           => \WP_REDIS_READ_TIMEOUT,
-				'persistent_connections' => \WP_REDIS_PERSISTENT,
+				'host'                   => self::constant( 'WP_REDIS_HOST', '127.0.0.1' ),
+				'port'                   => self::constant( 'WP_REDIS_PORT', 6379 ),
+				'password'               => self::constant( 'WP_REDIS_PASSWORD', null ),
+				'timeout'                => self::constant( 'WP_REDIS_TIMEOUT', 0.1 ),
+				'read_timeout'           => self::constant( 'WP_REDIS_READ_TIMEOUT', 5 ),
+				'persistent_connections' => self::constant( 'WP_REDIS_PERSISTENT', false ),
 				'database'               => $database,
 			]
 		);
@@ -169,6 +150,13 @@ class Monitor {
 
 		Redis::setDefaultOptions( $options );
 		Redis::setPrefix( $this->redis_prefix );
+	}
+
+	/**
+	 * Value of a constant, or the default when it is not defined.
+	 */
+	private static function constant( string $name, mixed $fallback ): mixed {
+		return \defined( $name ) ? \constant( $name ) : $fallback;
 	}
 
 	/**

@@ -31,7 +31,21 @@ As you can see, we use the WP REST API to expose the metrics endpoint, so you mu
 
 ## Redis Config
 
-Metrics are stored in Redis, configured with the `WP_REDIS_HOST`, `WP_REDIS_PORT`, `WP_REDIS_PASSWORD` and `WP_REDIS_DATABASE` constants, or the `prompress_redis_options` filter.
+Metrics are stored in Redis. By default the connection reads the same `WP_REDIS_HOST`, `WP_REDIS_PORT`, `WP_REDIS_PASSWORD`, `WP_REDIS_TIMEOUT`, `WP_REDIS_READ_TIMEOUT`, `WP_REDIS_PERSISTENT` and `WP_REDIS_DATABASE` constants as most Redis object cache plugins.
+
+To keep metrics on a separate Redis server, use the `prompress_redis_options` filter:
+
+```php
+add_filter( 'prompress_redis_options', function ( array $options ): array {
+	$options['host']     = 'redis-metrics.internal';
+	$options['port']     = 6380;
+	$options['password'] = getenv( 'METRICS_REDIS_PASSWORD' ) ?: null;
+
+	return $options;
+} );
+```
+
+PromPress reads these options as soon as it loads, so add the filter in a must-use plugin. A theme or a regular plugin may load too late.
 
 Keys are prefixed with a hash of the database host, database name and table prefix, so installs and multisite sites sharing a Redis server stay separate. Define `WP_CACHE_KEY_SALT` to separate installs that share all three, or override the prefix with the `prompress_redis_prefix` filter.
 
