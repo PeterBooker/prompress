@@ -97,6 +97,11 @@ class Remote_Requests {
 			return;
 		}
 
+		// Unauthenticated pingbacks make XML-RPC fetch arbitrary hosts, which would add unbounded label values.
+		if ( \defined( 'XMLRPC_REQUEST' ) && \XMLRPC_REQUEST ) {
+			return;
+		}
+
 		$elapsed_secs = ( ( \hrtime( true ) / 1e+6 ) - $this->start ) / 1000;
 		$this->start  = 0.00;
 		$url          = \wp_parse_url( $info['url'] );
@@ -105,8 +110,19 @@ class Remote_Requests {
 			$elapsed_secs,
 			[
 				$url['host'],
-				$info['http_code'],
+				$this->status_class( (int) $info['http_code'] ),
 			]
 		);
+	}
+
+	/**
+	 * Reduce a status code to its class, e.g. 404 to 4xx.
+	 */
+	private function status_class( int $code ): string {
+		if ( $code < 100 || $code > 599 ) {
+			return 'error';
+		}
+
+		return \intdiv( $code, 100 ) . 'xx';
 	}
 }
