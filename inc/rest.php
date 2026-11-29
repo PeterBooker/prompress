@@ -61,7 +61,7 @@ function register_rest_routes(): void {
 /**
  * Metrics permissions callback.
  */
-function metrics_permissions(): bool {
+function metrics_permissions( \WP_REST_Request $request ): bool {
 	$settings = get_settings(); // phpcs:ignore WordPress.WP.DeprecatedFunctions.get_settingsFound
 
 	// Allow admin users.
@@ -74,12 +74,21 @@ function metrics_permissions(): bool {
 		return true;
 	}
 
+	$expected = (string) $settings['token'];
+	if ( '' === $expected ) {
+		return false;
+	}
+
+	// A dedicated header avoids plugins that claim every Bearer token, such as JWT authentication.
+	$header_token = $request->get_header( 'X-PromPress-Token' );
+	if ( null !== $header_token && \hash_equals( $expected, \trim( $header_token ) ) ) {
+		return true;
+	}
+
 	$auth_header = wp_get_auth_headers();
 	if (!empty($auth_header['Authorization'])) {
 		if (\preg_match('/Bearer\s(\S+)/', $auth_header['Authorization'], $matches)) {
-			$token = $matches[1];
-
-			if (\hash_equals($token, $settings['token'])) {
+			if (\hash_equals($expected, $matches[1])) {
 				return true;
 			}
 		}
