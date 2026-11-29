@@ -163,7 +163,7 @@ function Settings() {
 							variant="secondary"
 							onClick={ () => {
 								apiFetch( {
-									method: 'GET',
+									method: 'POST',
 									path:  '/prompress/v1/storage/wipe',
 								} ).then( () => {
 									dispatch( 'core/notices' ).createNotice(

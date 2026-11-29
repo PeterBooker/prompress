@@ -50,8 +50,9 @@ function register_rest_routes(): void {
 		'prompress/v1',
 		'/storage/wipe',
 		[
-			'methods'  => \WP_REST_Server::READABLE,
-			'callback' => __NAMESPACE__ . '\\storage_wipe',
+			'methods'             => \WP_REST_Server::CREATABLE,
+			'callback'            => __NAMESPACE__ . '\\storage_wipe',
+			'permission_callback' => static fn(): bool => \current_user_can( 'manage_options' ),
 		]
 	);
 }
