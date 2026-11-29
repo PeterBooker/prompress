@@ -113,6 +113,21 @@ function requirements_error_notice() {
 	}
 }
 
+\register_activation_hook( __FILE__, __NAMESPACE__ . '\\activate' );
+
+/**
+ * Require a token on new installs, so metrics are not public until someone chooses that.
+ */
+function activate(): void {
+	require_once PROMPRESS_DIR . 'inc/settings.php';
+
+	$settings                   = default_settings();
+	$settings['authentication'] = true;
+	$settings['token']          = \wp_generate_password( 32, false );
+
+	\add_option( 'prompress_settings', $settings );
+}
+
 /**
  * If either check fails, display notice and bail.
  */
