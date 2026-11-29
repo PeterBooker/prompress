@@ -41,8 +41,9 @@ function register_rest_routes(): void {
 		'prompress/v1',
 		'/storage/compatibility',
 		[
-			'methods'  => \WP_REST_Server::READABLE,
-			'callback' => __NAMESPACE__ . '\\storage_compatibility',
+			'methods'             => \WP_REST_Server::READABLE,
+			'callback'            => __NAMESPACE__ . '\\storage_compatibility',
+			'permission_callback' => static fn(): bool => \current_user_can( 'manage_options' ),
 		]
 	);
 
