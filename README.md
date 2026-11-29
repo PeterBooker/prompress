@@ -29,6 +29,12 @@ Here is an example Prometheus config for monitoring a site with this plugin acti
 
 As you can see, we use the WP REST API to expose the metrics endpoint, so you must set `metrics_path`.
 
+## Redis Config
+
+Metrics are stored in Redis, configured with the `WP_REDIS_HOST`, `WP_REDIS_PORT`, `WP_REDIS_PASSWORD` and `WP_REDIS_DATABASE` constants, or the `prompress_redis_options` filter.
+
+Keys are prefixed with a hash of the database host, database name and table prefix, so installs and multisite sites sharing a Redis server stay separate. Define `WP_CACHE_KEY_SALT` to separate installs that share all three, or override the prefix with the `prompress_redis_prefix` filter.
+
 ## Plugin Setup
 
 The plugin currently contains an options page under the `Settings` menu in the WordPress admin dashboard.
