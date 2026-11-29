@@ -101,6 +101,18 @@ This list will be expanded over time.
 
 There is a `docker-compose.yml` in the root (and config files in `/.docker`) which help setup a local development environment. However, it currently requires some manual steps- see the `/local` directory to get it running fully.
 
+## Releasing
+
+1. Set the new version in the `prompress.php` header, the `PROMPRESS_VERSION` constant and `Stable tag` in `README.txt`, and add a changelog entry to `README.txt`.
+2. Merge to `main`.
+3. Publish a GitHub release tagged with the version, e.g. `1.3.0` or `v1.3.0`. Pre-releases are not deployed.
+
+The `Release to WordPress.org` workflow then checks that the three versions match the tag, builds the plugin with production dependencies, commits it to the WordPress.org SVN trunk and a new SVN tag, and attaches `prompress.zip` to the GitHub release.
+
+Running the workflow manually from the Actions tab does a dry run: it builds and prepares the SVN changes without committing them.
+
+Deploying needs the `SVN_USERNAME` and `SVN_PASSWORD` repository secrets. The password is the SVN password from your WordPress.org profile (Account & Security), not your account password.
+
 ## Contributions
 
 Feel free to create issues and pull requests.
