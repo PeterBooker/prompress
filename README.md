@@ -78,7 +78,9 @@ Keys are prefixed with a hash of the database host, database name and table pref
 
 The plugin currently contains an options page under the `Settings` menu in the WordPress admin dashboard.
 
-Currently the only option available is to toggle monitoring on/off.
+It lets you toggle monitoring on/off, choose which metrics to collect, and require a token for the metrics endpoint.
+
+New installs require a token from the start: activation turns authentication on and generates a random token, which you can copy or change on that page. Sites that already used PromPress keep their settings.
 
 ## What do you monitor?
 
