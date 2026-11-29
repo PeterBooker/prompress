@@ -4,7 +4,7 @@ services:
     volumes:
       - "dbdata:/var/lib/mysql"
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-password}
       MYSQL_DATABASE: ${DB_DATABASE:-wordpress}
@@ -18,7 +18,7 @@ services:
     image: redis:alpine
     command: ["redis-server", "--appendonly", "yes"]
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     restart: always
 
   php:
@@ -52,8 +52,8 @@ services:
       - "./.docker/wordpress:/var/www/html"
       - "./:/var/www/html/wp-content/plugins/prompress:ro"
     ports:
-      - "80:80"
-      - "443:443"
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
     extra_hosts:
       - "${SITE_URL:-localhost}:host-gateway"
 
@@ -68,7 +68,7 @@ services:
       - '--web.console.libraries=/usr/share/prometheus/console_libraries'
       - '--web.console.templates=/usr/share/prometheus/consoles'
     ports:
-      - 9090:9090
+      - "127.0.0.1:9090:9090"
     restart: always
 volumes:
   wpdata: {}
