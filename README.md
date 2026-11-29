@@ -29,6 +29,31 @@ Here is an example Prometheus config for monitoring a site with this plugin acti
 
 As you can see, we use the WP REST API to expose the metrics endpoint, so you must set `metrics_path`.
 
+### Authentication
+
+When authentication is enabled under `Settings > PromPress`, Prometheus must send the token. Use the `X-PromPress-Token` header (Prometheus 2.55 or later):
+
+```yml
+  - job_name: 'wordpress'
+    metrics_path: /wp-json/prompress/v1/metrics
+    http_headers:
+      X-PromPress-Token:
+        secrets: ['your-token']
+    static_configs:
+      - targets:
+        - 'domain.com'
+```
+
+Or send it as a Bearer token, which works with any Prometheus version:
+
+```yml
+    authorization:
+      type: Bearer
+      credentials: 'your-token'
+```
+
+Prefer the header if the site runs a plugin that handles Bearer tokens itself, such as JWT authentication, because that plugin may reject the request before PromPress sees it.
+
 ## Redis Config
 
 Metrics are stored in Redis, configured with the `WP_REDIS_HOST`, `WP_REDIS_PORT`, `WP_REDIS_PASSWORD` and `WP_REDIS_DATABASE` constants, or the `prompress_redis_options` filter.

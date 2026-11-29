@@ -213,7 +213,7 @@ function Settings() {
 						{ authentication && (
 							<>
 								<TextControl
-									label={__('Bearer Token', 'prompress')}
+									label={__('Token', 'prompress')}
 									value={token}
 									onChange={ (value) => {
 										setState({
@@ -223,7 +223,7 @@ function Settings() {
 											}
 										});
 									}}
-									help={__('Set a bearer token which must be sent by Prometheus to access the metrics endpoint.', 'prompress')}
+									help={__('Set a token which Prometheus must send to access the metrics endpoint, in the X-PromPress-Token header or as a Bearer token.', 'prompress')}
 								/>
 							</>
 						)}
